@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jose Jaquez | JAQUEZDEV SYSTEM.EXE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;700&family=Exo+2:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background" aria-hidden="true">
+        <div class="grid-layer"></div>
+        <div class="particle-layer" id="particle-layer"></div>
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="orb orb-c"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <p class="eyebrow">JOSE JAQUEZ</p>
+                <h1>JAQUEZDEV SYSTEM.EXE</h1>
+                <p class="brand-subtitle">ONLINE / VERSION 2.0 / FPS / HORA / FECHA</p>
+            </div>
+
+            <div class="status-stack">
+                <div class="status-pill active">ONLINE</div>
+                <div class="status-pill">V 2.0</div>
+                <div class="status-pill"><span id="fps-counter">82 FPS</span></div>
+                <div class="status-pill"><span id="system-clock">--:--</span></div>
+                <div class="status-pill"><span id="system-date">--/--/----</span></div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-mute" class="icon-button" aria-label="Silenciar música"><i class="fas fa-volume-up"></i> Música</button>
+            </div>
+        </header>
+
+        <section class="panel-card modes-section">
+            <div class="panel-heading">
+                <span class="panel-kicker">DIFICULTAD</span>
+                <h2>MODO DE JUEGO</h2>
+            </div>
+            <div class="modes-grid">
+                <button class="mode-card" data-mode="slow">
+                    <i class="fas fa-turtle"></i>
+                    <span class="mode-name">Lento</span>
+                    <span class="mode-desc">Caída relajada</span>
+                </button>
+                <button class="mode-card" data-mode="easy">
+                    <i class="fas fa-seedling"></i>
+                    <span class="mode-name">Fácil</span>
+                    <span class="mode-desc">Ritmo suave</span>
+                </button>
+                <button class="mode-card active" data-mode="classic">
+                    <i class="fas fa-chess-board"></i>
+                    <span class="mode-name">Clásico</span>
+                    <span class="mode-desc">Acelera por nivel</span>
+                </button>
+                <button class="mode-card" data-mode="hard">
+                    <i class="fas fa-bolt"></i>
+                    <span class="mode-name">Rápido</span>
+                    <span class="mode-desc">Reflejos al límite</span>
+                </button>
+                <button class="mode-card" data-mode="extreme">
+                    <i class="fas fa-fire"></i>
+                    <span class="mode-name">Extremo</span>
+                    <span class="mode-desc">Sin piedad</span>
+                </button>
+                <button class="mode-card" data-mode="infinite">
+                    <i class="fas fa-skull"></i>
+                    <span class="mode-name">Infinito</span>
+                    <span class="mode-desc">Velocidad máxima</span>
+                </button>
+            </div>
+        </section>
+
+        <main class="dashboard">
+            <aside class="side-panel left-panel">
+                <section class="panel-card stats-card">
+                    <div class="panel-heading">
+                        <span class="panel-kicker">HUD</span>
+                        <h2>ESTADÍSTICAS</h2>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-item"><span>⏱ Tiempo</span><strong id="stat-time">00:00</strong></div>
+                        <div class="stat-item"><span>🏆 Puntaje</span><strong id="stat-score">0</strong></div>
+                        <div class="stat-item"><span>⭐ Nivel</span><strong id="stat-level">1</strong></div>
+                        <div class="stat-item"><span>🔥 Combo</span><strong id="stat-combo">x0</strong></div>
+                        <div class="stat-item"><span>⚡ Velocidad</span><strong id="stat-speed">1.0x</strong></div>
+                        <div class="stat-item"><span>📈 Récord</span><strong id="stat-record">0</strong></div>
+                        <div class="stat-item"><span>❤️ Vidas</span><strong id="stat-lives">3</strong></div>
+                        <div class="stat-item"><span>🎯 Precisión</span><strong id="stat-precision">100%</strong></div>
+                    </div>
+                </section>
+
+                <section class="panel-card ranking-card">
+                    <div class="panel-heading">
+                        <span class="panel-kicker">RANK</span>
+                        <h2>TOP 10</h2>
+                    </div>
+                    <div class="ranking-list">
+                        <div class="rank-row active">
+                            <div class="rank-avatar">JJ</div>
+                            <div class="rank-meta">
+                                <div class="rank-name">Jose Jaquez</div>
+                                <div class="rank-tag">MX · Pro</div>
+                            </div>
+                            <div class="rank-score">124.890</div>
+                        </div>
+                        <div class="rank-row">
+                            <div class="rank-avatar">AI</div>
+                            <div class="rank-meta">
+                                <div class="rank-name">Aiko V.</div>
+                                <div class="rank-tag">JP · Elite</div>
+                            </div>
+                            <div class="rank-score">110.320</div>
+                        </div>
+                        <div class="rank-row">
+                            <div class="rank-avatar">RK</div>
+                            <div class="rank-meta">
+                                <div class="rank-name">R. Kade</div>
+                                <div class="rank-tag">US · Apex</div>
+                            </div>
+                            <div class="rank-score">98.740</div>
+                        </div>
+                        <div class="rank-row">
+                            <div class="rank-avatar">LN</div>
+                            <div class="rank-meta">
+                                <div class="rank-name">Lina N.</div>
+                                <div class="rank-tag">BR · Pulse</div>
+                            </div>
+                            <div class="rank-score">84.400</div>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+            <section class="game-stage">
+                <div class="board-shell">
+                    <div class="board-surface">
+                        <div class="board-container" id="board-container">
+                            <canvas id="tetris-board" width="390" height="600"></canvas>
+                            <div id="start-overlay" class="game-start-overlay">
+                                <div class="overlay-card">
+                                    <div class="floating-piece"></div>
+                                    <p class="overlay-kicker">SYNTH CORE</p>
+                                    <h3>INICIAR PARTIDA</h3>
+                                    <p>El tablero se activa al iniciar y el HUD se sincroniza en tiempo real.</p>
+                                    <p class="overlay-hint">🖱 Clic izquierda/derecha del tablero para mover, abajo para caer, centro para rotar.</p>
+                                    <button id="btn-start" class="btn btn-cyber btn-pink"><i class="fas fa-play"></i> INICIAR PARTIDA</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls-panel">
+                        <div class="keycap" data-key="ArrowLeft"><span>←</span></div>
+                        <div class="keycap" data-key="ArrowRight"><span>→</span></div>
+                        <div class="keycap" data-key="ArrowUp"><span>↑</span></div>
+                        <div class="keycap" data-key="ArrowDown"><span>↓</span></div>
+                        <div class="keycap" data-key="KeyZ"><span>Z</span></div>
+                        <div class="keycap" data-key="KeyX"><span>X</span></div>
+                        <div class="keycap" data-key="KeyC"><span>C</span></div>
+                        <div class="keycap" data-key="KeyP"><span>P</span></div>
+                        <div class="keycap" data-key="KeyR"><span>R</span></div>
+                        <div class="keycap" data-key="Space"><span>SPACE</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side-panel right-panel">
+                <section class="panel-card preview-card">
+                    <div class="panel-heading">
+                        <span class="panel-kicker">SIGUIENTE</span>
+                        <h2>PRÓXIMA PIEZA</h2>
+                    </div>
+                    <div class="preview-canvas">
+                        <canvas id="next-piece" width="120" height="120"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel-card hold-card">
+                    <div class="panel-heading">
+                        <span class="panel-kicker">GUARDAR</span>
+                        <h2>HOLD (C)</h2>
+                    </div>
+                    <div class="hold-canvas" id="hold-box">
+                        <canvas id="hold-piece" width="120" height="120"></canvas>
+                    </div>
+                </section>
+
+                <section class="panel-card actions-card">
+                    <div class="panel-heading">
+                        <span class="panel-kicker">CONTROL</span>
+                        <h2>ACCIONES</h2>
+                    </div>
+                    <button id="btn-pause" class="btn btn-cyber btn-cyan"><i class="fas fa-pause"></i> PAUSAR</button>
+                    <button id="btn-restart" class="btn btn-cyber btn-pink"><i class="fas fa-rotate-right"></i> REINICIAR</button>
+                </section>
+            </aside>
+        </main>
+
+        <footer class="developer-card">
+            <div class="developer-avatar">JJ</div>
+            <div class="developer-copy">
+                <h3>Jose Jaquez</h3>
+                <p>Desarrollador Web · Futuro Ingeniero de Software</p>
+            </div>
+            <div class="developer-actions">
+                <a href="#" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="#" aria-label="Discord"><i class="fab fa-discord"></i> Discord</a>
+                <a href="#" aria-label="Correo"><i class="fas fa-envelope"></i> Correo</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
